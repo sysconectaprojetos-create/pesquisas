@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pesquisa SYSCONECTA</title>
+<meta name="claude:search" content="Questionário de múltipla escolha, uma pergunta por tela, sobre os desafios do dia a dia na construção civil, com perguntas diferentes para arquitetos, engenheiros, construtoras, empreiteiras e fornecedores de vidros e esquadrias. A pessoa toca nas respostas, dá notas de 1 a 5, vê um resumo e envia pelo WhatsApp. Visual azul-marinho, parecido com um formulário de pesquisa no celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEF4FB,#0A1628);--card:light-dark(#fff,#0f2340);--ink:light-dark(#0A1628,#eaf2fc);--mute:light-dark(#50627a,#9CC3EE);--line:light-dark(#d6e3f2,#1f3a60);--sel:light-dark(#e6f0fb,#163563);--sys:#2266AD;--claro:#4C8BD0;--gelo:#9CC3EE}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--claro);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(150deg,#0A1628,#0A315A 60%,#2266AD);color:#fff;padding:22px 20px 26px}
+.top{max-width:640px;margin:0 auto}
+.brand{font-weight:800;letter-spacing:.16em;font-size:14px}.brand span{color:var(--gelo)}
+.tag{color:var(--gelo);font-size:13px}
+.bar{height:6px;background:rgba(156,195,238,.25);border-radius:6px;margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gelo);transition:width .3s}
+.count{font-size:13px;color:#dbe8f7;margin-top:6px;display:flex;justify-content:space-between;gap:8px}
+main{max-width:640px;margin:-14px auto 40px;padding:0 16px}
+.card{background:var(--card);border-radius:16px;padding:24px 20px;box-shadow:0 6px 24px rgba(10,49,90,.12)}
+h1{font-size:30px;line-height:1.1;margin:0 0 10px}
+h2{font-size:21px;line-height:1.25;margin:0 0 6px}
+.sec{font-size:13px;font-weight:700;color:var(--sys);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font-size:16px;transition:border-color .15s,background .15s}
+.opt b{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--claro)}
+.multi .opt b{border-radius:6px}
+.opt[aria-pressed=true]{border-color:var(--sys);background:var(--sel)}
+.opt[aria-pressed=true] b{background:var(--sys);border-color:var(--sys);box-shadow:inset 0 0 0 3px var(--card)}
+.other{margin-top:-2px}
+.scale{display:grid;gap:14px}
+.row{border-bottom:1px solid var(--line);padding-bottom:12px}
+.row p{margin:0 0 8px;font-weight:600;font-size:15px}
+.pts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pts button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.pts button[aria-pressed=true]{background:var(--sys);border-color:var(--sys);color:#fff}
+.legend{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:-4px 0 12px}
+.nav{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;min-height:50px;border-radius:12px;border:0;background:var(--sys);color:#fff;font-weight:700;font-size:16px;padding:0 16px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ghost{flex:0 0 auto;background:transparent;color:var(--mute);border:2px solid var(--line)}
+.skip{background:transparent;border:0;color:var(--mute);text-decoration:underline;font-size:14px;margin-top:12px;padding:8px 0}
+.wa{background:#1f9d55}
+textarea,input{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.facts span{background:var(--sel);border-radius:20px;padding:6px 12px;font-size:14px;font-weight:600}
+.sum{margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.sum li{padding:8px 0;border-bottom:1px solid var(--line)}
+.sum b{display:block;color:var(--mute);font-weight:600;font-size:13px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<header><div class="top">
+<div class="brand">SYS<span>CONECTA</span></div>
+<div class="tag">Quem projeta e quem executa, conectados.</div>
+<div class="bar"><i id="prog"></i></div>
+<div class="count"><span id="count">Leva de 6 a 8 minutos</span><span id="part"></span></div>
+</div></header>
+<main><div class="card" id="card" aria-live="polite">
+<h1>Pesquisa da construção civil</h1>
+<p class="hint">Carregando…</p>
+</div></main>
+
+<script>
+{
+// Número de WhatsApp que recebe as respostas (DDI + DDD + número, só dígitos, ex.: 5547999999999). Vazio = a pessoa escolhe o contato.
+const WA = "";
+const OUT = "Outro (escrever)";
+
+const ARQ="Arquiteto(a) ou designer de interiores", ENG="Engenheiro(a)", CON="Construtora ou incorporadora",
+      EMP="Empreiteira ou equipe de obra", VID="Instalador, serralheria ou fornecedor de vidros e esquadrias", OTA="Outra área da construção";
+const P = () => (A.perfil||[])[0];
+const is = (...ps) => () => ps.includes(P());
+
+const DORES = ["Juros e crédito caros","Receber em dia / capital de giro","Falta de mão de obra qualificada","Custo de materiais subindo",
+ "Obra fora do prazo ou do orçamento","Retrabalho por projeto incompatível","Aprovação na prefeitura e burocracia",
+ "Conseguir novos clientes ou contratos","Cobrar um preço justo pelo trabalho","Reforma Tributária",
+ "Comunicação entre projeto, fornecedor e obra"];
+
+const Q = [
+ // ---------- Perfil ----------
+ {s:"Seu perfil",id:"perfil",t:"Qual é a sua área de atuação?",o:[ARQ,ENG,CON,EMP,VID,OTA]},
+ {s:"Seu perfil",id:"estado",t:"Em qual estado você mais atua?",o:["Santa Catarina","Paraná","Rio Grande do Sul","São Paulo","Rio de Janeiro","Minas Gerais","Outro estado do Sul ou Sudeste","Centro-Oeste","Nordeste","Norte"]},
+ {s:"Seu perfil",id:"tempo",t:"Há quanto tempo você atua no setor?",o:["Menos de 2 anos","2 a 5 anos","6 a 10 anos","11 a 20 anos","Mais de 20 anos"]},
+ {s:"Seu perfil",id:"equipe",t:"Quantas pessoas trabalham com você?",h:"Contando equipe fixa e terceirizados",o:["Só eu","2 a 5","6 a 20","21 a 50","51 a 200","Mais de 200"]},
+ {s:"Seu perfil",id:"tipo",t:"Que tipo de obra ou projeto vocês mais fazem?",max:3,h:"Escolha até 3",o:["Residencial alto padrão / edifícios","Residencial médio padrão","Casas unifamiliares","Reformas","Comercial e corporativo","Interiores","Obras públicas","Industrial e galpões",OUT]},
+ {s:"Seu perfil",id:"simult",t:"Quantas obras ou projetos vocês tocam ao mesmo tempo?",o:["1","2 a 3","4 a 10","11 a 20","Mais de 20"]},
+ {s:"Seu perfil",id:"ano",t:"Como foi 2026 para vocês, comparado a 2025?",o:["Muito melhor","Um pouco melhor","Igual","Um pouco pior","Muito pior"]},
+
+ // ---------- Dores (todos) ----------
+ {s:"Seus desafios",id:"top3",t:"Quais são os seus 3 maiores desafios hoje?",max:3,h:"Escolha até 3",o:[...DORES,OUT]},
+ {s:"Seus desafios",id:"notas",t:"Quanto cada um destes pontos incomoda no seu dia a dia?",scale:DORES,h:"Dê uma nota de 1 a 5 para cada item"},
+
+ // ---------- Arquitetos ----------
+ {s:"Clientes e projeto",when:is(ARQ),id:"a_origem",t:"De onde vieram seus últimos clientes?",max:3,h:"Escolha até 3",o:["Indicação de clientes antigos","Indicação de construtoras ou engenheiros","Indicação de fornecedores e lojas","Instagram","Google ou site","Parcerias com outros arquitetos","Concursos ou licitações",OUT]},
+ {s:"Clientes e projeto",when:is(ARQ),id:"a_ciclo",t:"Quanto tempo leva do primeiro contato até o contrato assinado?",o:["Menos de 1 semana","1 a 2 semanas","3 a 4 semanas","1 a 3 meses","Mais de 3 meses"]},
+ {s:"Clientes e projeto",when:is(ARQ),id:"a_perda",t:"Por que você costuma perder um cliente?",max:2,h:"Escolha até 2",o:["Achou caro","Fechou com outro profissional","Desistiu ou adiou a obra","Quis só a planta ou fazer por conta","Demorei para mandar a proposta","Não costumo perder",OUT]},
+ {s:"Clientes e projeto",when:is(ARQ),id:"a_falta",t:"Existem períodos em que falta trabalho?",o:["Nunca","Raramente","Alguns meses por ano","Com frequência"]},
+ {s:"Clientes e projeto",when:is(ARQ),id:"a_preco",t:"Como você define o preço de um projeto?",max:2,h:"Escolha até 2",o:["Tabela do CAU","Valor por m²","Horas técnicas","Percentual da obra","Pelo que o mercado está cobrando","Pelo que o cliente pode pagar",OUT]},
+ {s:"Clientes e projeto",when:is(ARQ),id:"a_caro",t:"Com que frequência o cliente acha o seu projeto caro?",o:["Quase nunca","Às vezes","Com frequência","Quase sempre"]},
+ {s:"Projeto e obra",when:is(ARQ),id:"a_exec",t:"Com que frequência a obra fica diferente do projeto?",o:["Quase nunca","Às vezes","Com frequência","Quase sempre"]},
+ {s:"Projeto e obra",when:is(ARQ),id:"a_espec",t:"Como você especifica vidros e esquadrias?",max:2,h:"Escolha até 2",o:["Catálogo ou consultor do fornecedor","Repito o que deu certo em outros projetos","Indicação de colegas","Deixo para a construtora ou o instalador definir","Pesquiso na internet",OUT]},
+ {s:"Projeto e obra",when:is(ARQ),id:"a_quem",t:"Quem escolhe o fornecedor e o instalador de vidros e esquadrias?",o:["Eu","O cliente","A construtora","O engenheiro da obra","Decidimos juntos"]},
+ {s:"Projeto e obra",when:is(ARQ),id:"a_aprov",t:"Quanto tempo levou a última aprovação de projeto na prefeitura?",o:["Menos de 1 mês","1 a 3 meses","3 a 6 meses","Mais de 6 meses","Não faço aprovação"]},
+ {s:"Projeto e obra",when:is(ARQ),id:"a_gestao",t:"Que parte da gestão do escritório mais toma seu tempo?",max:2,h:"Escolha até 2",o:["Propostas e orçamentos","Atendimento e reuniões com clientes","Acompanhar obras","Financeiro e cobrança","Redes sociais e marketing","Aprovações e documentação",OUT]},
+
+ // ---------- Engenheiros ----------
+ {s:"Planejamento e obra",when:is(ENG),id:"e_atraso",t:"Na última obra que atrasou, quanto foi o atraso?",o:["Não atrasou","Até 1 mês","1 a 3 meses","3 a 6 meses","Mais de 6 meses"]},
+ {s:"Planejamento e obra",when:is(ENG),id:"e_causa",t:"Quais são as principais causas de atraso?",max:3,h:"Escolha até 3",o:["Falta de mão de obra","Material ou fornecedor atrasado","Projeto incompatível ou alterado","Aprovação ou documentação","Falta de dinheiro / pagamento","Chuva e clima","Mudanças pedidas pelo cliente",OUT]},
+ {s:"Planejamento e obra",when:is(ENG),id:"e_ferr",t:"Como você acompanha cronograma e custo?",max:2,h:"Escolha até 2",o:["Planilha","Software de gestão de obra","Caderno ou papel","WhatsApp e fotos","Não há um controle formal",OUT]},
+ {s:"Planejamento e obra",when:is(ENG),id:"e_desc",t:"Quando você descobre que uma etapa saiu do orçamento?",o:["Na hora","Na mesma semana","No fechamento do mês","Só no fim da obra"]},
+ {s:"Planejamento e obra",when:is(ENG),id:"e_estouro",t:"Qual foi o maior estouro de orçamento nos últimos 12 meses?",o:["Nenhum","Até 5%","5% a 10%","10% a 20%","Mais de 20%"]},
+ {s:"Projetos e retrabalho",when:is(ENG),id:"e_retrab",t:"Quanto do custo da obra você estima que vai para retrabalho?",o:["Menos de 3%","3% a 5%","5% a 10%","10% a 15%","Mais de 15%","Não sei estimar"]},
+ {s:"Projetos e retrabalho",when:is(ENG),id:"e_incomp",t:"Onde os projetos costumam chegar incompatíveis?",max:3,h:"Escolha até 3",o:["Estrutura x arquitetura","Estrutura x esquadrias","Elétrica x hidráulica","Esquadrias x revestimentos e fachada","Climatização","Raramente chegam incompatíveis",OUT]},
+ {s:"Projetos e retrabalho",when:is(ENG),id:"e_espec",t:"Como chegam as especificações de vidros e esquadrias?",o:["Completas e detalhadas","Genéricas, precisamos completar","Mudam no meio da obra","Não chegam, definimos na obra"]},
+ {s:"Projetos e retrabalho",when:is(ENG),id:"e_prob",t:"Qual foi o último problema com vidros ou esquadrias?",max:2,h:"Escolha até 2",o:["Atraso na entrega","Medida errada","Qualidade abaixo do esperado","Problema na instalação","Preço acima do orçado","Especificação diferente do projeto","Não tive problema",OUT]},
+ {s:"Equipe",when:is(ENG),id:"e_contrat",t:"Quanto tempo leva para contratar um bom profissional de campo?",o:["Menos de 1 semana","1 a 2 semanas","3 a 4 semanas","Mais de 1 mês","Não consigo encontrar"]},
+ {s:"Equipe",when:is(ENG),id:"e_funcoes",t:"Que funções estão mais difíceis de encontrar?",max:4,h:"Escolha até 4",o:["Pedreiro","Carpinteiro / armador","Eletricista","Encanador","Instalador de esquadrias","Vidraceiro / serralheiro","Pintor","Encarregado / mestre de obras",OUT]},
+ {s:"Equipe",when:is(ENG),id:"e_aval",t:"Como você avalia um terceirizado ou instalador antes de contratar?",max:2,h:"Escolha até 2",o:["Indicação","Visito obras que ele fez","Fotos e portfólio","Teste em um serviço pequeno","Preço","Não há como avaliar antes",OUT]},
+ {s:"Burocracia e carreira",when:is(ENG),id:"e_buro",t:"Quantas horas por semana vão para documentação, ART, licenças e aprovações?",o:["Menos de 2 horas","2 a 5 horas","5 a 10 horas","Mais de 10 horas"]},
+ {s:"Burocracia e carreira",when:is(ENG),id:"e_clientes",t:"Se você é autônomo ou tem escritório: de onde vêm seus clientes?",max:2,h:"Escolha até 2",o:["Indicação","Construtoras que já me conhecem","Arquitetos parceiros","Instagram","Google ou site","Não sou autônomo",OUT]},
+
+ // ---------- Construtoras ----------
+ {s:"Margem e custo",when:is(CON),id:"c_juros",t:"Como juros e crédito afetaram vocês em 2026?",max:2,h:"Escolha até 2",o:["Adiamos lançamentos","Vendas caíram","Financiamento da obra ficou mais caro","Clientes sem crédito imobiliário","Não afetaram muito",OUT]},
+ {s:"Margem e custo",when:is(CON),id:"c_insumo",t:"Quais insumos mais fugiram do orçamento neste ano?",max:3,h:"Escolha até 3",o:["Aço","Concreto e cimento","Vidros","Esquadrias de alumínio","Tubos e conexões","Tintas e revestimentos","Elétrica","Mão de obra",OUT]},
+ {s:"Margem e custo",when:is(CON),id:"c_protecao",t:"Como vocês se protegem de reajuste de material em contratos longos?",max:2,h:"Escolha até 2",o:["Compra antecipada","Contrato com preço travado","Reajuste pelo INCC","Margem de segurança no orçamento","Não temos proteção",OUT]},
+ {s:"Suprimentos e fornecedores",when:is(CON),id:"c_compra",t:"Quem participa da compra de vidros e esquadrias?",max:4,h:"Marque todos",o:["Diretoria","Suprimentos / compras","Engenharia da obra","Arquiteto do projeto","Cliente final",OUT]},
+ {s:"Suprimentos e fornecedores",when:is(CON),id:"c_cotacao",t:"Quantos fornecedores vocês cotam e quanto tempo leva?",o:["1 a 2 fornecedores, menos de 1 semana","3 a 5 fornecedores, 1 a 2 semanas","3 a 5 fornecedores, mais de 2 semanas","Mais de 5 fornecedores","Trabalhamos sempre com o mesmo"]},
+ {s:"Suprimentos e fornecedores",when:is(CON),id:"c_prob",t:"Qual foi o último problema com fornecedor de esquadrias?",max:2,h:"Escolha até 2",o:["Atraso na entrega","Medida errada","Qualidade","Instalação","Preço diferente do orçado","Assistência pós-obra","Não tivemos problema",OUT]},
+ {s:"Suprimentos e fornecedores",when:is(CON),id:"c_troca",t:"O que faz vocês trocarem de fornecedor?",max:2,h:"Escolha até 2",o:["Atraso","Qualidade","Preço","Atendimento","Falta de capacidade de produção","Não trocamos",OUT]},
+ {s:"Gestão e obra",when:is(CON),id:"c_perde",t:"Onde a informação mais se perde?",max:2,h:"Escolha até 2",o:["Entre projeto e obra","Entre suprimentos e obra","Entre arquiteto e engenharia","Com os fornecedores","Com os empreiteiros","Com o cliente",OUT]},
+ {s:"Gestão e obra",when:is(CON),id:"c_retrab",t:"Quanto custou o último retrabalho grande?",o:["Menos de R$ 10 mil","R$ 10 a 50 mil","R$ 50 a 200 mil","Mais de R$ 200 mil","Não tivemos retrabalho relevante"]},
+ {s:"Gestão e obra",when:is(CON),id:"c_aprov",t:"Quanto tempo levou a última aprovação de projeto ou Habite-se?",o:["Menos de 1 mês","1 a 3 meses","3 a 6 meses","6 a 12 meses","Mais de 1 ano"]},
+ {s:"Gestão e obra",when:is(CON),id:"c_vagas",t:"Há quanto tempo vocês têm vagas de obra abertas?",o:["Não temos vagas abertas","Menos de 1 mês","1 a 3 meses","Mais de 3 meses"]},
+ {s:"Gestão e obra",when:is(CON),id:"c_reforma",t:"Como vocês estão se preparando para a Reforma Tributária de 2027?",o:["Já medimos o impacto e ajustamos","Começamos a estudar","Deixamos com a contabilidade","Ainda não começamos"]},
+
+ // ---------- Empreiteiras e vidros ----------
+ {s:"Caixa e recebimento",when:is(EMP,VID),id:"m_prazo",t:"Em quanto tempo você recebe depois de uma medição ou entrega?",o:["Até 15 dias","15 a 30 dias","30 a 60 dias","60 a 90 dias","Mais de 90 dias"]},
+ {s:"Caixa e recebimento",when:is(EMP,VID),id:"m_ret",t:"Quanto fica retido por contrato até a entrega final?",o:["Nada","Até 5%","5% a 10%","Mais de 10%"]},
+ {s:"Caixa e recebimento",when:is(EMP,VID),id:"m_atraso",t:"Quando um pagamento atrasa, o que você faz?",max:2,h:"Escolha até 2",o:["Uso capital próprio","Pego empréstimo ou antecipação","Atraso fornecedores","Atraso a equipe","Paro ou reduzo a obra","Nunca atrasou",OUT]},
+ {s:"Caixa e recebimento",when:is(EMP,VID),id:"m_doc",t:"Já deixou de receber por causa de documentação (CND, FGTS, folha)?",o:["Nunca","Uma vez","Algumas vezes","Com frequência"]},
+ {s:"Contratos",when:is(EMP,VID),id:"m_origem",t:"De onde vieram seus últimos contratos?",max:3,h:"Escolha até 3",o:["Construtoras que já me conhecem","Indicação","Arquitetos","Engenheiros","Lojas e fornecedores","Instagram","Google ou site","Licitação",OUT]},
+ {s:"Contratos",when:is(EMP,VID),id:"m_preco",t:"Como você monta o preço de uma proposta?",max:2,h:"Escolha até 2",o:["Por m² ou por peça","Custo + margem","Tabela própria","Pelo preço da concorrência","Pelo que o cliente pode pagar",OUT]},
+ {s:"Contratos",when:is(EMP,VID),id:"m_fecha",t:"De cada 10 propostas enviadas, quantas você fecha?",o:["0 a 1","2 a 3","4 a 5","6 a 7","8 ou mais"]},
+ {s:"Contratos",when:is(EMP,VID),id:"m_escolha",t:"Por que uma construtora escolhe você em vez de outro?",max:2,h:"Escolha até 2",o:["Preço","Prazo","Qualidade","Confiança e relacionamento","Indicação","Capacidade de equipe",OUT]},
+ {s:"Equipe e execução",when:is(EMP,VID),id:"m_equipe",t:"Você tem a equipe de que precisa hoje?",o:["Sim, completa","Falta pouca gente","Falta bastante gente","Recuso serviço por falta de equipe"]},
+ {s:"Equipe e execução",when:is(EMP,VID),id:"m_controle",t:"Como você controla a produção e a qualidade da equipe?",max:2,h:"Escolha até 2",o:["Estou presente na obra","Encarregado de confiança","Fotos e WhatsApp","Planilha de produção","Software ou aplicativo","Não há controle formal",OUT]},
+ {s:"Equipe e execução",when:is(EMP,VID),id:"m_medida",t:"Quando há problema por projeto ou medida errada, quem paga a conta?",o:["Eu","A construtora","O arquiteto ou projetista","O cliente","Dividimos","Não acontece"]},
+
+ // ---------- Ferramentas e plataforma (todos) ----------
+ {s:"Ferramentas",id:"ferram",t:"Quais ferramentas você usa no dia a dia?",max:9,h:"Marque todas que usar",o:["Planilhas","WhatsApp","Software de gestão de obra / ERP","BIM, Revit ou AutoCAD","SketchUp ou Promob","CRM ou funil de vendas","Aplicativo de orçamento","Plataforma para encontrar fornecedores","Nenhuma ferramenta específica",OUT]},
+ {s:"Ferramentas",id:"gasto",t:"Quanto vocês investem por mês em software e plataformas?",o:["Nada","Até R$ 200","R$ 200 a 1.000","R$ 1.000 a 5.000","Mais de R$ 5.000","Não sei"]},
+ {s:"Ferramentas",id:"decide",t:"Quem decide a compra de uma ferramenta nova?",o:["Eu","Sócios","Diretoria","Gerente da área","TI ou administrativo"]},
+ {s:"Ferramentas",id:"irrita",t:"O que mais irrita nas ferramentas que você usa?",max:2,h:"Escolha até 2",o:["Caras","Difíceis de usar","Não conversam entre si","Não servem para a construção","Equipe de obra não usa","Suporte ruim","Nada me irrita",OUT]},
+ {s:"A plataforma",id:"plataforma",t:"Você usaria uma plataforma que conecta quem projeta, quem fornece e quem executa na construção civil?",o:["Com certeza","Talvez, dependendo de como funcionar","Provavelmente não"]},
+ {s:"A plataforma",id:"precisa",t:"O que essa plataforma precisaria ter para ser útil para você?",max:3,h:"Escolha até 3",o:["Encontrar fornecedores e comparar orçamentos","Encontrar instaladores e mão de obra avaliados","Especificações técnicas de vidros e esquadrias","Acompanhar pedidos e entregas","Comunicação entre projeto, fornecedor e obra num só lugar","Conseguir novos clientes e projetos","Conteúdo técnico e atualização",OUT]},
+ {s:"A plataforma",id:"testar",t:"Quer entrar na lista de espera da SYSCONECTA e receber o resultado da pesquisa?",h:"Quem está na lista de espera tem acesso antecipado antes do lançamento",o:["Sim, quero entrar na lista de espera e receber o resultado","Só quero a lista de espera","Só quero o resultado da pesquisa","Não, obrigado(a)"]},
+ {s:"Para terminar",id:"contato",t:"Seus dados (opcional)",fields:[["nome","Nome"],["empresa","Empresa ou escritório"],["tel","WhatsApp"]],h:"Para entrar na lista de espera ou receber o resultado"},
+ {s:"Para terminar",id:"livre",t:"Quer contar algo mais? (opcional)",free:true,h:"Um problema, uma ideia, o que mais incomoda no seu trabalho"}
+];
+
+const A = {}, O = {};
+let cur = -1;
+const card = document.getElementById("card"), prog = document.getElementById("prog"),
+      count = document.getElementById("count"), part = document.getElementById("part");
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const vis = () => Q.filter(q => !q.when || q.when());
+const answered = q => q.free ? !!(A[q.id]||"").trim() : q.fields ? q.fields.some(([k])=>(A[q.id]||{})[k]) : q.scale ? Object.keys(A[q.id]||{}).length>0 : (A[q.id]||[]).length>0;
+function fmt(q){
+ if(q.free) return (A[q.id]||"").trim();
+ if(q.fields) return q.fields.map(([k,l])=>(A[q.id]||{})[k]?`${l}: ${A[q.id][k]}`:"").filter(Boolean).join(" | ");
+ if(q.scale) return q.scale.map(d=>(A[q.id]||{})[d]?`${d}: ${A[q.id][d]}/5`:"").filter(Boolean).join("\n   ");
+ return (A[q.id]||[]).map(o=>o===OUT?`Outro: ${(O[q.id]||"").trim()||"(não especificado)"}`:o).join("; ");
+}
+
+function intro(){
+ cur=-1; prog.style.width="0%"; count.textContent="Leva de 6 a 8 minutos"; part.textContent="";
+ card.innerHTML=`<h1>Pesquisa da construção civil</h1>
+ <p class="hint" style="font-size:16px">Estamos ouvindo arquitetos, engenheiros, construtoras, empreiteiras e fornecedores da construção civil para entender os desafios reais do dia a dia nas obras.</p>
+ <div class="facts"><span>Perguntas para a sua área</span><span>6 a 8 minutos</span><span>Só tocar nas respostas</span></div>
+ <p class="note">As respostas são usadas só nesta pesquisa. Não é venda. No fim, você gera um PDF e envia para nós.</p>
+ <div class="nav"><button class="btn" id="go">${_had?"Continuar de onde parei":"Começar"}</button>${_had?`<button class="btn ghost" id="reset">Recomeçar</button>`:""}</div>`;
+ document.getElementById("go").onclick=()=>{ if(_had){const v=vis();const k=v.findIndex(q=>!answered(q));k<0?done():show(v[k])} else show(Q[0]); };
+ const rs=document.getElementById("reset"); if(rs) rs.onclick=()=>{ if(!confirm("Apagar as respostas salvas e começar de novo?"))return; for(const k in A)delete A[k]; for(const k in O)delete O[k]; _had=false; save(); intro(); };
+}
+
+function next(q){ const v=vis(); const k=v.indexOf(q); k<v.length-1?show(v[k+1]):done(); }
+function prev(q){ const v=vis(); const k=v.indexOf(q); k>0?show(v[k-1]):intro(); }
+
+function show(q){
+ const v=vis(), k=v.indexOf(q); cur=k;
+ prog.style.width=(k/v.length*100)+"%";
+ count.textContent=`Pergunta ${k+1} de ${v.length}`; part.textContent=q.s;
+ const multi=q.max>1;
+ let body="", needBtn=multi||q.free||q.fields||q.scale;
+ if(q.free){
+  body=`<textarea id="free" placeholder="Escreva aqui…">${esc(A[q.id]||"")}</textarea>`;
+ } else if(q.fields){
+  const a=A[q.id]||{};
+  body=q.fields.map(([key,l])=>`<label class="f" for="f_${key}">${esc(l)}</label><input id="f_${key}" data-k="${key}" value="${esc(a[key]||"")}" ${key==="tel"?'inputmode="tel"':""}>`).join("");
+ } else if(q.scale){
+  const a=A[q.id]||{};
+  body=`<div class="legend"><span>1 = não incomoda</span><span>5 = incomoda muito</span></div><div class="scale">`+
+   q.scale.map((d,di)=>`<div class="row"><p>${esc(d)}</p><div class="pts" role="group" aria-label="${esc(d)}">`+
+   [1,2,3,4,5].map(n=>`<button data-d="${di}" data-n="${n}" aria-pressed="${a[d]===n}">${n}</button>`).join("")+`</div></div>`).join("")+`</div>`;
+ } else {
+  const sel=A[q.id]||[];
+  body=`<div class="opts ${multi?"multi":""}" role="group" aria-label="${esc(q.t)}">`+
+   q.o.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="${sel.includes(o)}"><b></b><span>${esc(o)}</span></button>`).join("")+
+   `</div><div id="otherBox" class="other" ${sel.includes(OUT)?"":"hidden"}><label class="f" for="other">Qual?</label><input id="other" value="${esc(O[q.id]||"")}"></div>`;
+ }
+ const last=k===v.length-1;
+ card.innerHTML=`<div class="sec">${esc(q.s)}</div><h2>${esc(q.t)}</h2><p class="hint">${esc(q.h||(multi?"":"Escolha uma opção"))}</p>${body}
+ <div class="nav"><button class="btn ghost" id="back">Voltar</button>${needBtn?`<button class="btn" id="next">${last?"Ver resumo":"Continuar"}</button>`:""}</div>
+ ${q.id!=="perfil"?`<button class="skip" id="skip">Pular esta pergunta</button>`:""}`;
+ document.getElementById("back").onclick=()=>prev(q);
+ const sk=document.getElementById("skip"); if(sk) sk.onclick=()=>next(q);
+ const nx=document.getElementById("next");
+ if(nx) nx.onclick=()=>next(q);
+ window.scrollTo(0,0);
+
+ if(q.free){ const ta=document.getElementById("free"); ta.oninput=()=>{A[q.id]=ta.value}; return; }
+ if(q.fields){ card.querySelectorAll("input").forEach(inp=>inp.oninput=()=>{A[q.id]={...(A[q.id]||{}),[inp.dataset.k]:inp.value}}); return; }
+ if(q.scale){
+  card.querySelectorAll(".pts button").forEach(b=>b.onclick=()=>{
+   const d=q.scale[+b.dataset.d], n=+b.dataset.n;
+   A[q.id]={...(A[q.id]||{}),[d]:n};
+   b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  });
+  return;
+ }
+ const box=document.getElementById("otherBox"), oth=document.getElementById("other");
+ oth.oninput=()=>{O[q.id]=oth.value};
+ const upd=()=>{ if(nx) nx.disabled=!(A[q.id]&&A[q.id].length); box.hidden=!(A[q.id]||[]).includes(OUT); };
+ upd();
+ card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const o=q.o[+b.dataset.j];
+  if(!multi){
+   A[q.id]=[o];
+   card.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===b));
+   if(o===OUT){ upd(); if(!nx){ const n2=document.createElement("button"); n2.className="btn"; n2.id="next"; n2.textContent="Continuar"; n2.onclick=()=>next(q); card.querySelector(".nav").append(n2);} oth.focus(); return; }
+   setTimeout(()=>next(q),220);
+   return;
+  }
+  let s=A[q.id]||[];
+  if(s.includes(o)) s=s.filter(x=>x!==o);
+  else { if(s.length>=q.max) return; s=[...s,o]; }
+  A[q.id]=s; b.setAttribute("aria-pressed",s.includes(o)); upd();
+  if(o===OUT && s.includes(OUT)) oth.focus();
+ });
+}
+
+function text(){
+ const lines=["*Pesquisa SYSCONECTA — respostas*",""];
+ vis().forEach((q,k)=>{ if(answered(q)) lines.push(`${k+1}. ${q.t}`,`→ ${fmt(q)}`,""); });
+ return lines.join("\n");
+}
+
+const KEY="sysconecta-pesquisa-construcao-v1";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:A,o:O}))}catch(e){}};
+let _had=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){Object.assign(A,s.a||{});Object.assign(O,s.o||{});_had=Object.keys(A).length>0}}catch(e){}
+document.addEventListener("click",()=>setTimeout(save,0));document.addEventListener("input",()=>setTimeout(save,0));
+
+function lines(q){
+ if(q.free) return [(A[q.id]||"").trim()];
+ if(q.fields) return q.fields.map(([k,l])=>(A[q.id]||{})[k]?`${l}: ${A[q.id][k]}`:"").filter(Boolean);
+ if(q.scale) return q.scale.map(d=>(A[q.id]||{})[d]?`${d}: ${A[q.id][d]}/5`:"").filter(Boolean);
+ return (A[q.id]||[]).map(o=>o===OUT?`Outro: ${(O[q.id]||"").trim()||"(não especificado)"}`:o);
+}
+function blocks(){
+ const b=[{t:"meta",s:"Respondido em "+new Date().toLocaleDateString("pt-BR")+" às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})},{t:"sp"}];
+ let sec="",n=0;
+ vis().forEach(q=>{n++;if(q.s!==sec){sec=q.s;b.push({t:"h2",s:sec})}
+  b.push({t:"q",s:n+". "+q.t});
+  if(answered(q)) lines(q).forEach(l=>b.push({t:"a",s:l})); else b.push({t:"a0",s:"(sem resposta)"});
+  b.push({t:"sp"})});
+ return b;
+}
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+function cw(ch,bold){const c=ch.charCodeAt(0);let w=(c>=32&&c<=126)?HW[c-32]:556;if(c>126&&c<256){const base=ch.normalize("NFD").charCodeAt(0);if(base>=32&&base<=126)w=HW[base-32]}return bold?w*1.07:w}
+function tw(s,sz,bold){let w=0;for(const ch of s)w+=cw(ch,bold);return w*sz/1000}
+function wrap(s,sz,bold,max){const out=[];String(s).split("\n").forEach(par=>{let line="";par.split(/\s+/).forEach(word=>{if(!word)return;while(tw(word,sz,bold)>max){let i=word.length-1;while(i>1&&tw(word.slice(0,i),sz,bold)>max)i--;if(line){out.push(line);line=""}out.push(word.slice(0,i));word=word.slice(i)}
+  const t=line?line+" "+word:word;if(tw(t,sz,bold)<=max)line=t;else{out.push(line);line=word}});out.push(line)});return out}
+function penc(s){let o="";for(const ch of s){let c=ch.charCodeAt(0);if(c===0x2013||c===0x2014)c=45;else if(c===0x2018||c===0x2019)c=39;else if(c===0x201c||c===0x201d)c=34;else if(c===0x2714)c=118;else if(c>255||(c<32))c=63;
+ if(c===40||c===41||c===92)o+="\\"+String.fromCharCode(c);else if(c>126)o+="\\"+c.toString(8).padStart(3,"0");else o+=String.fromCharCode(c)}return o}
+function makePDF(bl){
+ const PW=595,PH=842,M=54,W=PW-2*M;const pages=[[`0.039 0.192 0.353 rg 0 ${PH-84} ${PW} 84 re f`,`1 1 1 rg BT /F2 15 Tf ${M} ${PH-38} Td (${penc("SYS")}) Tj ET`,`0.612 0.765 0.933 rg BT /F2 15 Tf ${M+27} ${PH-38} Td (${penc("CONECTA")}) Tj ET`,`1 1 1 rg BT /F2 12 Tf ${M} ${PH-62} Td (${penc("Pesquisa da construção civil")}) Tj ET`]];let y=PH-84-14;
+ const need=h=>{if(y-h<M+16){pages.push([]);y=PH-M}};
+ const put=(s,sz,bold,col,x)=>{pages[pages.length-1].push(`${col} rg BT /${bold?"F2":"F1"} ${sz} Tf ${x||M} ${y.toFixed(1)} Td (${penc(s)}) Tj ET`)};
+ bl.forEach(b=>{
+  if(b.t==="sp"){y-=6;return}if(b.t==="h1")return;
+  const st={h1:[17,1,"0.04 0.15 0.27",0],meta:[9.5,0,"0.35 0.42 0.49",0],h2:[12,1,"0.133 0.4 0.678",0],q:[10.5,1,"0.039 0.192 0.353",0],a:[10.5,0,"0.106 0.141 0.188",10],a0:[10,0,"0.6 0.6 0.6",10]}[b.t];
+  const [sz,bold,col,ind]=st,lh=sz*1.38;const ls=wrap(b.s,sz,bold,W-ind);
+  if(b.t==="h2"){y-=8;need(lh+14)}
+  ls.forEach((l,i)=>{need(lh+(b.t==="q"&&i===0?lh:0));y-=lh;put(l,sz,bold,col,M+ind)});
+  if(b.t==="h2"){pages[pages.length-1].push(`0.133 0.4 0.678 RG 0.8 w ${M} ${(y-3).toFixed(1)} m ${PW-M} ${(y-3).toFixed(1)} l S`);y-=4}
+  if(b.t==="h1")y-=4});
+ const N=pages.length;pages.forEach((p,i)=>{p.push(`0.55 0.6 0.65 rg BT /F1 8.5 Tf ${M} 30 Td (${penc("SYSCONECTA · Pesquisa da construção civil")}) Tj ET`);p.push(`0.55 0.6 0.65 rg BT /F1 8.5 Tf ${PW-M-60} 30 Td (${penc("Página "+(i+1)+" de "+N)}) Tj ET`)});
+ const objs=[];const add=s=>{objs.push(s);return objs.length};
+ add("<< /Type /Catalog /Pages 2 0 R >>");add("PAGES");add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+ const kids=[];pages.forEach(p=>{const body=p.join("\n");const c=add(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`);const pg=add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${c} 0 R >>`);kids.push(pg+" 0 R")});
+ objs[1]=`<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${N} >>`;
+ let out="%PDF-1.4\n";const off=[];objs.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+ const xr=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R /Info << /Title (${penc("Pesquisa SYSCONECTA")}) >> >>\nstartxref\n${xr}\n%%EOF`;
+ const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u}
+
+function slug(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase().slice(0,40)||"resposta"}
+let _pdf=null;
+let _dl;try{if(window.claude&&claude.use)claude.use("downloads").then(d=>{_dl=d}).catch(()=>{})}catch(e){}
+async function download(){
+ const h=document.getElementById("hint");
+ if(_dl){try{await _dl.save({filename:_pdf.name,data:_pdf.blob});h.textContent="PDF salvo. Anexe o arquivo na conversa do WhatsApp com a equipe.";return}catch(e){}}
+ const a=document.createElement("a");a.href=_pdf.url;a.download=_pdf.name;document.body.appendChild(a);a.click();a.remove();
+}
+async function share(){
+ const f=new File([_pdf.blob],_pdf.name,{type:"application/pdf"}), h=document.getElementById("hint");
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Pesquisa SYSCONECTA",text:"Minhas respostas da pesquisa SYSCONECTA"});h.textContent="Se você enviou pelo WhatsApp, está tudo certo. Obrigado!";return}catch(e){if(e&&e.name==="AbortError")return}}
+ download();const t=encodeURIComponent("Olá! Segue em anexo o PDF com as minhas respostas da pesquisa SYSCONECTA.");
+ h.innerHTML=`O PDF foi baixado. Abra o WhatsApp e <b>anexe o arquivo</b> na conversa com a equipe. <a href="https://wa.me/${WA}?text=${t}" target="_blank" rel="noopener">Abrir WhatsApp</a>`;
+}
+function gerar(){
+ const c=A.contato||{}, nome=c.empresa||c.nome||"";
+ const bytes=makePDF(blocks()), blob=new Blob([bytes],{type:"application/pdf"});
+ if(_pdf) URL.revokeObjectURL(_pdf.url);
+ _pdf={blob,name:"Pesquisa-SYSCONECTA"+(nome?"-"+slug(nome):"")+".pdf",url:URL.createObjectURL(blob)};
+ document.getElementById("acts").innerHTML=`<p class="hint" style="margin:14px 0 0"><b>PDF gerado.</b> Agora envie para a equipe.</p>
+ <div class="nav"><button class="btn wa" id="bShare">Enviar pelo WhatsApp</button></div>
+ <div class="nav"><button class="btn ghost" id="bDl" style="flex:1">Baixar o PDF</button><button class="btn ghost" id="bCp" style="flex:1">Copiar em texto</button></div>
+ <p class="note" id="hint"></p>`;
+ document.getElementById("bShare").onclick=share;document.getElementById("bDl").onclick=download;
+ document.getElementById("bCp").onclick=async()=>{const h=document.getElementById("hint"),t=text();try{await navigator.clipboard.writeText(t);h.textContent="Respostas copiadas. Cole na conversa do WhatsApp."}catch(e){h.textContent="Não foi possível copiar. Use o PDF."}};
+ share();
+}
+function done(){
+ prog.style.width="100%"; count.textContent="Pronto!"; part.textContent=""; save();
+ const items=vis().filter(answered).map(q=>`<li><b>${esc(q.t)}</b>${lines(q).map(esc).join("<br>")}</li>`).join("");
+ card.innerHTML=`<h2>Obrigado pela participação!</h2>
+ <p class="hint">Toque em <b>Gerar PDF</b> e envie o arquivo para a equipe da SYSCONECTA pelo WhatsApp. Suas respostas ficam salvas neste aparelho.</p>
+ <div class="nav"><button class="btn" id="gen">Gerar PDF</button><button class="btn ghost" id="edit">Revisar</button></div>
+ <div id="acts"></div>
+ <ul class="sum">${items}</ul>`;
+ document.getElementById("gen").onclick=gerar;
+ document.getElementById("edit").onclick=()=>show(Q[0]);
+ window.scrollTo(0,0);
+}
+
+intro();
+}
+</script>
+</body>
+</html>
